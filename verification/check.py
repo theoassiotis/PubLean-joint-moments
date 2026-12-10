@@ -83,7 +83,8 @@ def validate():
         text=''.join(s for k,s in spans((ROOT/name).read_text()) if k!='comment')
         for imp in re.findall(r'(?m)^(?:public )?(?:meta )?import (?:all )?([\w.]+)',text):
             assert imp in modules or imp in external, (name,imp)
-    for f in ROOT.rglob('*.md'):
+    # Check release documentation, excluding downloaded dependency caches.
+    for f in (ROOT/name for name in sorted(actual) if name.endswith('.md')):
         for target in re.findall(r'\]\(([^)]+)\)', f.read_text()):
             if '://' in target or target.startswith('#'): continue
             assert (f.parent/target.split('#')[0]).exists(), (f,target)
