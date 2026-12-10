@@ -16,6 +16,25 @@ The historical exports describe the original compiled environments. Their byte h
 
 Source preservation, transitive source availability, public dependency pins, inventory and hashes, documentation links, shell and Python syntax, content review and consistency of claims with evidence were checked. Only designated Challenge theorem bodies have intentional placeholders. Verification scripts were inspected without invoking compilation or kernel stages.
 
-A clean build and fresh Comparator verdict for this packaged snapshot have not been performed. The local path arrangement requires that later build check. The partial Proposition 2.5, conditional Proposition 1.6 and other scope limits are recorded in `CORRESPONDENCE.md`.
+A fresh Comparator verdict for the packaged snapshot has not been performed. The clean build below checks the bundled path arrangement. The partial Proposition 2.5, conditional Proposition 1.6 and other scope limits remain as recorded in `CORRESPONDENCE.md`.
+
+## Clean checkout build, 10 December 2026
+
+Tested source commit `376f2c46f69eac9068b5e73b0a275893fec45cc7` in a fresh isolated Linux x86_64 checkout using Lean 4.35.0 (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`), Python 3.12.14, two CPUs and `LEAN_NUM_THREADS=2`. All nine public package revisions were fetched exactly as pinned. Their existing public compilation caches were copied into the isolated checkout. No project or companion build artifacts were present before compilation. All required companion code came from the bundled `vendor/` source.
+
+| Command | Exit status | Seconds |
+| --- | --- | --- |
+| `python3 -B verification/check.py` | 0 | 27.486 |
+| `lake --no-ansi build` | 0 | 3542.15 |
+| `lake --no-ansi build JointMoments +Solution` | 0 | 16.556 |
+| `lake env lean verification/Check.lean` | 0 | 6.505 |
+
+The default library build and the existing Solution target passed. The exact-type consumer in `verification/Check.lean` elaborated and printed fifteen transitive axiom closures, all contained in `propext`, `Classical.choice` and `Quot.sound`. Lean search paths resolved only within the fresh checkout and the fixed toolchain. These checks preserve the explicit hypotheses and scope qualifications of the statements.
+
+The first source-check attempt on `e013fc9d64104e3e7e23cffa2895bca4074c394f` exited 1 because its documentation scan traversed downloaded dependency documentation. Commit `376f2c46f69eac9068b5e73b0a275893fec45cc7` restricts that scan to the recorded release payload. The corrected check passed. This script fix and its checksum update changed no Lean source, mathematics or dependency pin.
+
+[Build record](verification/evidence/release-build.json) records commands, timings, dependency revisions, axiom outputs and log hashes. The associated `release-*.log` transcripts replace checkout and toolchain paths where present. Original transcripts are retained separately. The transcripts retain module-system and style warnings. This build covers the mathematical source and build configuration of the tested commit. Subsequent report and evidence additions do not change those build inputs.
+
+No new Comparator run, independent proof export, Lean Paranoid run or Lean4Lean run was performed. The historical results above retain their original scope. Compilation does not establish correspondence with the paper beyond the existing statement contracts and mathematical audit.
 
 [Source record](verification/source.json) · [Contracts](verification/statements.json)

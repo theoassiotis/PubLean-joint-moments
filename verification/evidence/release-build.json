@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-10",
+  "tested_source_commit": "376f2c46f69eac9068b5e73b0a275893fec45cc7",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "environment": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "lean_num_threads": 2,
+    "cpu_affinity_count": 2
+  },
+  "public_dependencies": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "fetched_exact_revision": true,
+      "copied_public_build_cache": true
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "fetched_exact_revision": true,
+      "copied_public_build_cache": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "fetched_exact_revision": true,
+      "copied_public_build_cache": true
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "fetched_exact_revision": true,
+      "copied_public_build_cache": true
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "fetched_exact_revision": true,
+      "copied_public_build_cache": true
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+      "fetched_exact_revision": true,
+      "copied_public_build_cache": true
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "fetched_exact_revision": true,
+      "copied_public_build_cache": true
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "fetched_exact_revision": true,
+      "copied_public_build_cache": true
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "fetched_exact_revision": true,
+      "copied_public_build_cache": false
+    }
+  ],
+  "companion_artifacts_before_build": 0,
+  "fresh_bundled_and_project_olean_counts": {
+    "project": 102,
+    "cauchyMoments": 123,
+    "lean-orbital-beta": 291,
+    "huaPickrellDiffusions": 121,
+    "matrixBougerol": 179,
+    "leanInterlacingDiffusions": 56,
+    "laguerrePilot": 438,
+    "leanISDE": 290
+  },
+  "mathematical_lean_files": 2396,
+  "checks": [
+    {
+      "name": "source-check",
+      "command": "python3 -B verification/check.py",
+      "exit_status": 0,
+      "started_utc": "2026-12-10T12:45:34.353513+00:00",
+      "duration_seconds": 27.486,
+      "raw_log_sha256": "725ed28a11ffb4239c8a0a192d6320ac95223cde7d5a71c8c4e85fbd1aa1a9cd",
+      "evidence_file": "verification/evidence/release-source-check.log",
+      "public_log_sha256": "725ed28a11ffb4239c8a0a192d6320ac95223cde7d5a71c8c4e85fbd1aa1a9cd",
+      "log_transformation": "checkout and toolchain paths replaced where present"
+    },
+    {
+      "name": "library-build",
+      "command": "lake --no-ansi build",
+      "exit_status": 0,
+      "started_utc": "2026-12-10T12:46:01.841074+00:00",
+      "duration_seconds": 3542.15,
+      "raw_log_sha256": "34ea3bf2c9844fe2e030c595081fa88be293ae44b0187a7f49637db08f8e39cb",
+      "evidence_file": "verification/evidence/release-library-build.log",
+      "public_log_sha256": "34ea3bf2c9844fe2e030c595081fa88be293ae44b0187a7f49637db08f8e39cb",
+      "log_transformation": "checkout and toolchain paths replaced where present"
+    },
+    {
+      "name": "solution-build",
+      "command": "lake --no-ansi build JointMoments +Solution",
+      "exit_status": 0,
+      "started_utc": "2026-12-10T13:45:03.994993+00:00",
+      "duration_seconds": 16.556,
+      "raw_log_sha256": "5363cbb1146565298dbb64233aa81cc7f4a29e56fc4e797b1efbbdb01a7f9a60",
+      "evidence_file": "verification/evidence/release-solution-build.log",
+      "public_log_sha256": "5363cbb1146565298dbb64233aa81cc7f4a29e56fc4e797b1efbbdb01a7f9a60",
+      "log_transformation": "checkout and toolchain paths replaced where present"
+    },
+    {
+      "name": "statement-axiom-check",
+      "command": "lake env lean verification/Check.lean",
+      "exit_status": 0,
+      "started_utc": "2026-12-10T13:45:20.552271+00:00",
+      "duration_seconds": 6.505,
+      "raw_log_sha256": "a386e14be551f3ba6b77a699e17d87cd78f2d17e895daa539882e74427749ec7",
+      "evidence_file": "verification/evidence/release-statement-axiom-check.log",
+      "public_log_sha256": "a386e14be551f3ba6b77a699e17d87cd78f2d17e895daa539882e74427749ec7",
+      "log_transformation": "checkout and toolchain paths replaced where present"
+    }
+  ],
+  "axiom_checks": [
+    {
+      "declaration": "JointMoments.theorem1_2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.theorem2_2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.theorem2_4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.proposition1_4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.proposition2_5_huaPickrell_range",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.proposition2_7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.proposition1_6_of_hankel_centeredSigmaV",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.huaPickrellPointLawExists",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.huaPickrellKernel_eq_qiu",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.huaPickrellFiniteLaw",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.map_isde_signedRow_eq_huaPickrell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.unitaryModifiedCharacteristic_eq_phased_det",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.unitaryHaar_derivative_zero_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "JointMoments.huaPickrell_measure_traceSum_zero_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ISDE.huaPickrellOrderedPointLaw_spec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "earlier_attempt": {
+    "source_commit": "e013fc9d64104e3e7e23cffa2895bca4074c394f",
+    "command": "python3 -B verification/check.py",
+    "exit_status": 1,
+    "reason": "Documentation link traversal included downloaded dependency caches. The checker now scans the recorded release payload."
+  },
+  "limitations": [
+    "The clean build is not a new Comparator verdict or independent kernel replay.",
+    "Mathematical scope and explicit hypotheses remain as recorded in CORRESPONDENCE.md and CORRECTIONS.md."
+  ]
+}
