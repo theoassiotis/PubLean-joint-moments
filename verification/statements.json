@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "declaration": "JointMomentsComparator.pointLaw",
+      "signature": "theorem pointLaw :\n  ∀ s : ℝ, -(1 / 2 : ℝ) < s →\n    ∃ μ : ProbabilityMeasure Configuration, IsHuaPickrellPointLaw s μ ∧\n      (∀ ν : ProbabilityMeasure Configuration, IsHuaPickrellPointLaw s ν → ν = μ) ∧\n      Measurable Configuration.principalValue ∧\n      ∀ᵐ C ∂(μ : Measure Configuration), Tendsto C.cutoffSum atTop (𝓝 C.principalValue)",
+      "signature_token_sha256": "ba96472413af4bc2d8b02bb665d8fa0dbc150ff09f95a6f7e73405710e52a5b3",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.theorem1_2",
+      "signature": "theorem theorem1_2 : (\n  ∀ s : ℝ, -(1 / 2 : ℝ) < s →\n    ∃ μ : ProbabilityMeasure Configuration, IsHuaPickrellPointLaw s μ ∧\n      (∀ ν : ProbabilityMeasure Configuration, IsHuaPickrellPointLaw s ν → ν = μ) ∧\n      Measurable Configuration.principalValue ∧\n      ∀ᵐ C ∂(μ : Measure Configuration), Tendsto C.cutoffSum atTop (𝓝 C.principalValue)\n  ) ∧\n    ∀ (s h : ℝ) (μ : ProbabilityMeasure Configuration), -(1/2 : ℝ) < s → 0 ≤ h →\n      h < s + 1/2 → IsHuaPickrellPointLaw s μ →\n      Integrable (fun C => |C.principalValue| ^ (2 * h)) μ.toMeasure ∧\n      0 < (barnesG (s+1)^2 / barnesG (2*s+1)) * (2:ℝ)^(-2*h) *\n        (∫ C, |C.principalValue| ^ (2*h) ∂μ.toMeasure) ∧\n      Tendsto (fun n : ℕ => jointMoment (n+1) s h / ((n:ℝ)+1)^(s^2+2*h)) atTop\n        (𝓝 ((barnesG (s+1)^2 / barnesG (2*s+1)) * (2:ℝ)^(-2*h) *\n          (∫ C, |C.principalValue| ^ (2*h) ∂μ.toMeasure)))",
+      "signature_token_sha256": "fedc8afada6bdca9293e9fb2db89b675b2a6a899dc7740b24e2fb69b95de973a",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.theorem2_2",
+      "signature": "theorem theorem2_2 : (\n  ∀ s : ℝ, -(1 / 2 : ℝ) < s →\n    ∃ μ : ProbabilityMeasure Configuration, IsHuaPickrellPointLaw s μ ∧\n      (∀ ν : ProbabilityMeasure Configuration, IsHuaPickrellPointLaw s ν → ν = μ) ∧\n      Measurable Configuration.principalValue ∧\n      ∀ᵐ C ∂(μ : Measure Configuration), Tendsto C.cutoffSum atTop (𝓝 C.principalValue)\n  ) ∧\n    ∀ (s : ℝ) (μ : ProbabilityMeasure Configuration), -(1/2 : ℝ) < s →\n      IsHuaPickrellPointLaw s μ → ∀ f : BoundedContinuousFunction ℝ ℝ,\n      Tendsto (fun n : ℕ => ∫ x : Row (n+1), f ((∑ i, x i) / (↑(n+1):ℝ)) ∂huaPickrell (n+1) s)\n        atTop (𝓝 (∫ C, f C.principalValue ∂μ.toMeasure))",
+      "signature_token_sha256": "7950edb422cda79cff1504774a7f1b3ab81af4ae9638ff41d9ff72c5e3e1d1d9",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.theorem2_4",
+      "signature": "theorem theorem2_4 : ∀ s : ℝ, -(1/2 : ℝ) < s →\n    (∀ N : ℕ, 0 < N → jointMoment N s 0 =\n      (barnesG ((N:ℝ)+2*s+1) * barnesG ((N:ℝ)+1) * barnesG (s+1)^2) /\n        (barnesG ((N:ℝ)+s+1)^2 * barnesG (2*s+1))) ∧\n    Tendsto (fun n : ℕ => jointMoment (n+1) s 0 / ((n:ℝ)+1)^(s^2))\n      atTop (𝓝 (barnesG (s+1)^2 / barnesG (2*s+1)))",
+      "signature_token_sha256": "c24046c97f627e902329cab7e9e97fb2dbee7b5a225633fe6b057ca38754c80d",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.proposition2_5_probabilityRange",
+      "signature": "theorem proposition2_5_probabilityRange : ∀ (N : ℕ) (s h : ℝ), 0 < N → -(1/2 : ℝ) < s → -(1/2 : ℝ) < h → h < s+1/2 →\n    let a := (2:ℝ)^((N:ℝ)^2+2*s*(N:ℝ)-2*h)/(2*Real.pi)^N\n    let g := fun x : Row N => huaPickrellWeight s x * |∑ i, x i|^(2*h)\n    Integrable g ∧ jointMoment N s h = a / (N.factorial:ℝ) * (∫ x, g x) ∧\n      jointMoment N s h = a * (∫ x in {x : Row N | Antitone x}, g x)",
+      "signature_token_sha256": "384a8eb453f22c4a6972962648c8794fda7045d62354db26a0c81fb57b8ef309",
+      "proof_status": "partial",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.proposition2_7",
+      "signature": "theorem proposition2_7 : ∀ (N : ℕ) (s h : ℝ), 0 < N → -(1/2 : ℝ) < s → -(1/2 : ℝ) < h → h < s+1/2 →\n    Integrable (jointIntegrand s h) (unitaryHaar N) ∧\n    Integrable (fun x : Row N => |∑ i, x i| ^ (2*h)) (huaPickrell N s) ∧\n    jointMoment N s h = jointMoment N s 0 * (2:ℝ)^(-2*h) *\n      (∫ x : Row N, |∑ i, x i|^(2*h) ∂huaPickrell N s)",
+      "signature_token_sha256": "b3aab4a9565b22eba89f918e4d55bdc4b404092d533a4fbecea6fe36af1f554c",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.proposition1_4",
+      "signature": "theorem proposition1_4 : (\n  ∀ s : ℝ, -(1 / 2 : ℝ) < s →\n    ∃ μ : ProbabilityMeasure Configuration, IsHuaPickrellPointLaw s μ ∧\n      (∀ ν : ProbabilityMeasure Configuration, IsHuaPickrellPointLaw s ν → ν = μ) ∧\n      Measurable Configuration.principalValue ∧\n      ∀ᵐ C ∂(μ : Measure Configuration), Tendsto C.cutoffSum atTop (𝓝 C.principalValue)\n  ) ∧\n    (∀ (s : ℝ) (h : ℕ) (μ : ProbabilityMeasure Configuration),\n      0 < h → (h : ℝ) - 1/2 < s → IsHuaPickrellPointLaw s μ →\n      Integrable (fun C => C.principalValue^(2*h)) μ.toMeasure ∧\n      (∫ C, C.principalValue^(2*h) ∂μ.toMeasure) =\n        (1/((2*h).factorial:ℝ)) * ∑ k ∈ Finset.Icc 1 (2*h),\n          (-1:ℝ)^(2*h-k) * ((2*h).choose k:ℝ) *\n          (∫ x : Row k, (∑ i, x i)^(2*h) ∂huaPickrell k s)) ∧\n    (∀ N h : ℕ, 0 < N → 0 < h → ∃ P Q : Polynomial ℝ,\n      ∀ s : ℝ, (h:ℝ)-1/2 < s → Integrable (fun x : Row N => (∑ i, x i)^(2*h)) (huaPickrell N s) ∧\n      Q.eval s ≠ 0 ∧ (∫ x : Row N, (∑ i, x i)^(2*h) ∂huaPickrell N s) = P.eval s / Q.eval s)",
+      "signature_token_sha256": "bf33e1badc0db0f4608138c059591c99905f764f54cd426e18d02cc3c0164b21",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.proposition1_6_of_centeredV",
+      "signature": "theorem proposition1_6_of_centeredV : ∀ (hV : ∀ s : ℕ, 2 ≤ s → ∃ T : ℝ, 0 < T ∧ ∀ t ∈ Ioc 0 T,\n    ∀ᶠ n : ℕ in atTop, Objects.centeredV (s : ℝ) ((n : ℝ) + 1)\n      (Objects.hankelXi (n + 1) s) (t / ((n : ℝ) + 1))),\n  (\n  ∀ s : ℝ, -(1 / 2 : ℝ) < s →\n    ∃ μ : ProbabilityMeasure Configuration, IsHuaPickrellPointLaw s μ ∧\n      (∀ ν : ProbabilityMeasure Configuration, IsHuaPickrellPointLaw s ν → ν = μ) ∧\n      Measurable Configuration.principalValue ∧\n      ∀ᵐ C ∂(μ : Measure Configuration), Tendsto C.cutoffSum atTop (𝓝 C.principalValue)\n  ) ∧\n    ∀ (s : ℕ) (μ : ProbabilityMeasure Configuration), 2 ≤ s → IsHuaPickrellPointLaw (s:ℝ) μ →\n    let φ := fun t : ℝ => ∫ C, Complex.exp (Complex.I * ((t*C.principalValue/2:ℝ):ℂ)) ∂μ.toMeasure\n    let g := fun t : ℝ => t * deriv (fun u => Real.log (φ u).re) t\n    ∃ T : ℝ, 0 < T ∧ (∀ t ∈ Icc 0 T, ContDiffAt ℝ 2 g t) ∧\n      (∀ t ∈ Icc 0 T, (φ t).im = 0 ∧ 0 < (φ t).re ∧\n        (t * deriv (deriv g) t)^2 = -4*t*(deriv g t)^3 +\n          (4*(s:ℝ)^2+4*g t)*(deriv g t)^2+t*deriv g t-g t) ∧\n      g 0 = 0 ∧ deriv g 0 = 0",
+      "signature_token_sha256": "c6d012c91db1b4bed13889f6b567644f988433deb164db060046856d40cb1337",
+      "proof_status": "conditional",
+      "external_mathematical_hypotheses": [
+        "Finite centered Painlevé V equation for the actual Hankel determinant, hV"
+      ]
+    },
+    {
+      "declaration": "JointMomentsComparator.secondMoment",
+      "signature": "theorem secondMoment : ∀ (s : ℝ), 1 / 2 < s → ∀ (μ : ProbabilityMeasure Configuration),\n    IsHuaPickrellPointLaw s μ →\n    Integrable (fun C => C.principalValue ^ 2) μ.toMeasure ∧\n    (∫ C, C.principalValue ^ 2 ∂μ.toMeasure) = 1 / (4 * s ^ 2 - 1)",
+      "signature_token_sha256": "47984fb383a1a7f962ed18b1825d2f02662fe0843114146da8f8b057bc6babdb",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.lemma2_6",
+      "signature": "theorem lemma2_6 : ∀ (N : ℕ) (s : ℝ), 0 < N → -(1 / 2 : ℝ) < s →\n    huaPickrellNormalizer N s =\n      (2 * Real.pi) ^ N * (2 : ℝ) ^ (-((N : ℝ) ^ 2) - 2 * s * (N : ℝ)) * jointMoment N s 0",
+      "signature_token_sha256": "6d3c7531cd352902d5ec4fe57a93449846fa6c3e95ee6cce787c3b5b96f27f87",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.proposition2_10",
+      "signature": "theorem proposition2_10 : ∀ (s h : ℝ) (μ : ProbabilityMeasure Configuration)\n    (hs : -(1 / 2 : ℝ) < s) (hh : 0 ≤ h) (hhs : h < s + 1 / 2)\n    (hμ : IsHuaPickrellPointLaw s μ)\n    (hUI : ∀ ε : ℝ, 0 < ε → ∃ R : ℝ, 0 < R ∧ ∀ n : ℕ,\n      (∫ x in {x : Row (n + 1) | R < |normalizedTrace x| ^ (2 * h)},\n        |normalizedTrace x| ^ (2 * h) ∂huaPickrell (n + 1) s) ≤ ε),\n    Tendsto (fun n : ℕ => jointMoment (n + 1) s h /\n      ((n : ℝ) + 1) ^ (s ^ 2 + 2 * h)) atTop (𝓝 ((barnesG (s+1)^2 / barnesG (2*s+1)) * (2:ℝ)^(-2*h) *\n        (∫ C, |C.principalValue| ^ (2*h) ∂μ.toMeasure)))",
+      "signature_token_sha256": "35a3cfc1a94843104fd7cc337f415a0c5b2b1a0f23ef50a5aa0fc87d47bd0c70",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": [
+        "Uniform-integrability tail bound"
+      ]
+    },
+    {
+      "declaration": "JointMomentsComparator.proposition2_11",
+      "signature": "theorem proposition2_11 : ∀ (s : ℝ), -(1 / 2 : ℝ) < s →\n    ∃ ρ : ProbabilityMeasure (ℕ → ℝ),\n      (∀ n : ℕ, ∀ σ : Equiv.Perm (Fin (n + 1)),\n        ((ρ.toMeasure.map (fun x (i : Fin (n+1)) => x i.val)).map (fun x => x ∘ σ)) =\n          ρ.toMeasure.map (fun x (i : Fin (n+1)) => x i.val)) ∧\n      (∀ i : ℕ, ρ.toMeasure.map (fun x => x i) = volume.withDensity (fun x : ℝ =>\n        ENNReal.ofReal (Real.Gamma (s + 1) / (Real.sqrt Real.pi * Real.Gamma (s + 1 / 2)) *\n          (1 + x ^ 2) ^ (-s - 1)))) ∧\n      (∀ n : ℕ, ρ.toMeasure.map (fun x => ∑ i : Fin (n + 1), x i.val) =\n        (huaPickrell (n + 1) s).map traceSum)",
+      "signature_token_sha256": "6bf87eb07e3ea72b4841465deeea60fea3a9fd1bc8d951e168778ad5446862ce",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.lemma2_13",
+      "signature": "theorem lemma2_13 : ∀ (s h R : ℝ) (hs : -(1 / 2 : ℝ) < s)\n    (hh : h < s + 1 / 2) (hR : 0 < R),\n    (∫⁻ x in {x : ℝ | R ≤ |x|},\n      ENNReal.ofReal (|x| ^ (2 * h) * huaPickrellKernel s x x)) < ∞ ∧\n    (∫⁻ x in {x : ℝ | |x| < R},\n      ENNReal.ofReal (x ^ 2 * huaPickrellKernel s x x)) < ∞",
+      "signature_token_sha256": "91536847a1afcc42fd9bb37a8e6718b82985232f31ba5f5222c8873df91c697a",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.lemma2_14",
+      "signature": "theorem lemma2_14 : ∀ (s : ℝ), -(1 / 2 : ℝ) < s → ∀ (μ : ProbabilityMeasure Configuration),\n    IsHuaPickrellPointLaw s μ → ¬ Configuration.principalValue =ᵐ[μ.toMeasure] 0",
+      "signature_token_sha256": "a02e0a7d2c5d323f0b7b93cdf6ffa3220f0d5bdb3b96e7b114f7cf6d4a039aac",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "JointMomentsComparator.equation27_uniformJet",
+      "signature": "theorem equation27_uniformJet : ∀ (s : ℕ) (hs : 2 ≤ s) (μ : ProbabilityMeasure Configuration)\n    (hμ : IsHuaPickrellPointLaw (s : ℝ) μ),\n    ∃ T : ℝ, 0 < T ∧\n      TendstoUniformlyOn (fun n => Objects.finiteXi (n + 1) s) (xi μ) atTop (Icc 0 T) ∧\n      TendstoUniformlyOn (fun n => deriv (Objects.finiteXi (n + 1) s)) (deriv (xi μ)) atTop (Icc 0 T) ∧\n      TendstoUniformlyOn (fun n => deriv (deriv (Objects.finiteXi (n + 1) s)))\n        (deriv (deriv (xi μ))) atTop (Icc 0 T)",
+      "signature_token_sha256": "7b5e92c77bca3f4f0064cad6487db1fa61cce42a0fec0254f8c101edde13bdfa",
+      "proof_status": "partial",
+      "external_mathematical_hypotheses": []
+    }
+  ],
+  "defining_sources": [
+    "JointMoments/Finite.lean",
+    "JointMoments/Limit.lean",
+    "comparators/ComparatorObjects.lean"
+  ]
+}

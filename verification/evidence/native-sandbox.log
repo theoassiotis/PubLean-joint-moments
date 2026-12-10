@@ -1,0 +1,4 @@
+bwrap: setting up uid map: Read-only file system
+error: Child exited with 1
+Resolving dependencies
+exit 1

@@ -1,0 +1,4 @@
+Challenge: 15 configured theorems, 15 intentional placeholders
+Solution: 15 configured theorems, 0 intentional placeholders
+Production library and shared definitions: textual proof-hole guard passed
+Production Audit.lean: 205 standard-only closures

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical paper when using this formalisation."
+type: software
+license: Apache-2.0
+title: "Joint moments of characteristic polynomials of random unitary matrices: Lean formalisation"
+authors:
+  - family-names: Assiotis
+  - family-names: Keating
+  - family-names: Warren
+preferred-citation:
+  type: article
+  title: "On the joint moments of the characteristic polynomials of random unitary matrices"
+  authors:
+    - family-names: Assiotis
+    - family-names: Keating
+    - family-names: Warren
+  year: 2021
+  url: "https://arxiv.org/abs/2005.13961v2"

@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "JointMomentsComparator.pointLaw",
+    "JointMomentsComparator.theorem1_2",
+    "JointMomentsComparator.theorem2_2",
+    "JointMomentsComparator.theorem2_4",
+    "JointMomentsComparator.proposition2_5_probabilityRange",
+    "JointMomentsComparator.proposition2_7",
+    "JointMomentsComparator.proposition1_4",
+    "JointMomentsComparator.proposition1_6_of_centeredV",
+    "JointMomentsComparator.secondMoment",
+    "JointMomentsComparator.lemma2_6",
+    "JointMomentsComparator.proposition2_10",
+    "JointMomentsComparator.proposition2_11",
+    "JointMomentsComparator.lemma2_13",
+    "JointMomentsComparator.lemma2_14",
+    "JointMomentsComparator.equation27_uniformJet"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "Lean paranoid": [
+      "leanchecker-paranoid",
+      "--from-export"
+    ],
+    "lean4lean": [
+      "lean4lean",
+      "--import"
+    ]
+  }
+}

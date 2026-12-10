@@ -1,0 +1,10 @@
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean paranoid kernel on solution
+Lean default kernel accepts the solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 87996 declarations
+lean4lean kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
